@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamscape | Explore Your Imagination</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080414;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: rgba(15,5,35,0.8);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 27px;
+    color: #d69aff;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d69aff;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+    background:
+    radial-gradient(circle at 50% 40%, #38115c 0%, #160829 40%, #080414 75%);
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    background: linear-gradient(90deg,#c77dff,#fff,#a64dff);
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from {filter: drop-shadow(0 0 5px #a64dff);}
+    to {filter: drop-shadow(0 0 25px #bd71ff);}
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 19px;
+    color: #d5c6e8;
+    max-width: 600px;
+}
+
+.btn {
+    padding: 14px 35px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#8e35db,#d17bff);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.4s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #b65aff;
+}
+
+/* SECTIONS */
+section {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.heading {
+    font-size: 40px;
+    color: #d69aff;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #c8b9dc;
+    margin-bottom: 45px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 35px 25px;
+    background: linear-gradient(145deg,#211039,#10081f);
+    border: 1px solid #67359a;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px #783bb0;
+}
+
+.card span {
+    font-size: 45px;
+}
+
+.card h3 {
+    color: #d69aff;
+    margin: 20px 0;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: 0.5s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #b65aff;
+}
+
+/* CONTACT */
+.contact {
+    background: #130921;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 15px auto;
+    padding: 15px;
+    border: 1px solid #8f51bd;
+    border-radius: 10px;
+    background: #211335;
+    color: white;
+    outline: none;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #080414;
+    color: #bda5d5;
+}
+
+/* FLOATING ANIMATIONS */
+.floating {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% {opacity: 1;}
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CLICK EFFECT */
+.spark {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    animation: sparkle 0.8s forwards;
+}
+
+@keyframes sparkle {
+    to {
+        transform: translateY(-45px) scale(0);
+        opacity: 0;
+    }
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 18px 4%;
+    }
+    nav a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+    .logo {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">✦ DREAMSCAPE</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#explore">Explore</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <h1>Dream Beyond Limits</h1>
+    <p>
+        Welcome to a magical world where imagination meets creativity.
+        Discover the beauty of dreams and explore something extraordinary.
+    </p>
+    <a href="#explore" class="btn">Explore The Magic ✨</a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="heading">About Dreamscape</h2>
+    <p class="description">
+        A creative universe filled with inspiration, imagination and wonder.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span>🌌</span>
+            <h3>Universe</h3>
+            <p>Explore the endless beauty of the universe.</p>
+        </div>
+
+        <div class="card">
+            <span>🦋</span>
+            <h3>Transformation</h3>
+            <p>Every little change creates something beautiful.</p>
+        </div>
+
+        <div class="card">
+            <span>✨</span>
+            <h3>Creativity</h3>
+            <p>Let your imagination create extraordinary things.</p>
+        </div>
+    </div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore">
+    <h2 class="heading">Explore The Unknown</h2>
+    <p class="description">A little glimpse into a magical universe.</p>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600" alt="Galaxy">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600" alt="Fantasy forest">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Nature">
+        <img src="https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?w=600" alt="Night sky">
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="heading">Let's Connect 💜</h2>
+    <p class="description">Have something magical to share?</p>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button class="btn" type="submit">Send Message ✨</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Dreamscape | Made with 💜 and imagination</p>
+</footer>
+
+<script>
+
+// FLOATING BUTTERFLIES AND STARS
+const symbols = ["🦋","✨","💜","🌸","⭐"];
+
+function createFloating() {
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.innerHTML = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (15 + Math.random() * 25) + "px";
+    item.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 13000);
+}
+
+setInterval(createFloating, 600);
+
+// CLICK SPARKLE EFFECT
+document.addEventListener("click", function(e) {
+    for(let i = 0; i < 5; i++) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+        spark.innerHTML = ["✨","💜","⭐"][Math.floor(Math.random()*3)];
+
+        spark.style.left = e.clientX + (Math.random()*50-25) + "px";
+        spark.style.top = e.clientY + (Math.random()*50-25) + "px";
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 800);
+    }
+});
+
+// CONTACT FORM DEMO
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Thank you! Your message has been received in this demo. 💜");
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
